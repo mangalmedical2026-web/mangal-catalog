@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0,user-scalable=yes">
+<meta name="theme-color" content="#0d9488">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Mangal Medical Store — Product Catalogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:15px;-webkit-text-size-adjust:100%}
+:root{
+  --bg:#f0fdf9;--bg2:#f0fdfa;--bg3:#ccfbf1;
+  --card:#ffffff;--card2:#f0fdfa;
+  --ink:#0f172a;--ink2:#334155;--ink3:#64748b;--ink4:#94a3b8;
+  --teal:#0d9488;--teal-d:#0f766e;--teal-l:#2dd4bf;--teal-xl:#99f6e4;
+  --teal-bg:rgba(13,148,136,.06);--teal-g:rgba(13,148,136,.18);
+  --green:#059669;--emerald:#10b981;
+  --line:rgba(13,148,136,.1);--line2:rgba(13,148,136,.18);
+  --sh:0 1px 3px rgba(0,0,0,.04);
+  --sh2:0 4px 16px rgba(13,148,136,.08);
+  --sh3:0 12px 32px rgba(13,148,136,.12);
+  --r:12px;
+}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:1rem;line-height:1.5;min-height:100vh;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 20% 0%,rgba(13,148,136,.08),transparent 50%),radial-gradient(ellipse at 80% 100%,rgba(16,185,129,.06),transparent 50%)}
+.app{position:relative;z-index:1;width:100%;max-width:600px;margin:0 auto;padding:0 0 100px}
+
+.hdr{background:linear-gradient(135deg,#0d9488 0%,#0f766e 60%,#115e59 100%);padding:18px 16px 22px;position:relative;overflow:hidden;border-radius:0 0 24px 24px}
+.hdr::before{content:"";position:absolute;top:-40px;right:-30px;width:150px;height:150px;background:radial-gradient(circle,rgba(45,212,191,.3),transparent 70%);border-radius:50%}
+.hdr::after{content:"";position:absolute;bottom:-30px;left:20%;width:120px;height:120px;background:radial-gradient(circle,rgba(153,246,228,.2),transparent 65%);border-radius:50%}
+.hdr-top{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.hdr-logo{height:42px;width:auto;border-radius:6px;flex-shrink:0;filter:brightness(1.1)}
+.hdr-info{flex:1;min-width:0}
+.hdr-info h1{font-family:'DM Serif Display',serif;font-size:1.15rem;font-weight:400;line-height:1.15;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-tag{font-size:.58rem;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.75);font-weight:600;margin-top:2px}
+.hdr-chips{display:flex;gap:5px;margin-top:12px;flex-wrap:wrap;position:relative;z-index:2}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:8px;font-size:.65rem;font-weight:600;text-decoration:none;color:#fff;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);transition:all .15s;white-space:nowrap}
+.chip:active{background:rgba(255,255,255,.3)}
+.chip svg{width:11px;height:11px;flex-shrink:0}
+.hdr-addr{font-size:.6rem;color:rgba(255,255,255,.6);margin-top:8px;position:relative;z-index:2;font-weight:500}
+.status-bar{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:6px 10px;background:rgba(255,255,255,.1);border-radius:6px;font-size:.6rem;color:rgba(255,255,255,.8);font-weight:600;position:relative;z-index:2}
+.live-dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:4px;background:rgba(255,255,255,.4)}
+.live-dot.on{background:var(--teal-l);box-shadow:0 0 8px rgba(45,212,191,.5);animation:pulse 2s infinite}
+.live-dot.err{background:#fca5a5;box-shadow:0 0 8px rgba(252,165,165,.5)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.cnt{padding:0 12px}
+.sec-title{font-family:'DM Serif Display',serif;font-size:1.3rem;font-weight:400;letter-spacing:-.02em;margin:16px 0 4px;color:var(--ink)}
+.sec-title em{font-style:italic;color:var(--teal)}
+
+.srch-w{position:relative;margin:10px 0 12px}
+.srch{width:100%;padding:13px 14px 13px 40px;border-radius:var(--r);border:2px solid var(--line);background:var(--card);font-size:.88rem;font-family:inherit;color:var(--ink);outline:none;box-shadow:var(--sh);transition:all .2s}
+.srch:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-g)}
+.srch::placeholder{color:var(--ink4)}
+.srch-i{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--teal);pointer-events:none}
+
+.srch-results{position:absolute;top:100%;left:0;right:0;background:var(--card);border:2px solid var(--teal);border-radius:0 0 var(--r) var(--r);max-height:320px;overflow-y:auto;z-index:50;box-shadow:var(--sh3);display:none}
+.srch-results.on{display:block}
+.sr-section{padding:6px 10px;font-size:.6rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:1.5px;background:var(--bg3);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}
+.sr-item{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .1s;display:flex;align-items:center;gap:8px}
+.sr-item:hover,.sr-item:active{background:var(--teal-bg)}
+.sr-item:last-child{border-bottom:none}
+.sr-brand-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.sr-prod-dot{width:6px;height:6px;border-radius:2px;background:var(--emerald);flex-shrink:0}
+.sr-text{flex:1;min-width:0}
+.sr-main{font-size:.8rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-sub{font-size:.6rem;color:var(--ink3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-mrp{font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:700;color:var(--green);white-space:nowrap}
+
+.stats-row{display:flex;gap:8px;margin-bottom:12px}
+.stat-chip{flex:1;padding:12px 10px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-align:center;box-shadow:var(--sh)}
+.stat-chip .sv{font-family:'JetBrains Mono',monospace;font-size:1.3rem;font-weight:700;color:var(--teal)}
+.stat-chip .sl{font-size:.55rem;color:var(--ink4);text-transform:uppercase;letter-spacing:1.5px;font-weight:600;margin-top:2px}
+
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.btn{padding:11px 8px;border-radius:var(--r);border:none;font-family:inherit;font-size:.72rem;font-weight:700;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;justify-content:center;gap:4px;letter-spacing:.2px}
+.btn svg{width:13px;height:13px;flex-shrink:0}
+.b1{background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#fff;box-shadow:0 4px 14px var(--teal-g)}.b1:active{transform:scale(.97)}
+.b2{background:var(--card);color:var(--teal);border:2px solid var(--teal)}.b2:active{background:var(--teal);color:#fff}
+.b3{background:linear-gradient(135deg,var(--emerald),var(--teal-l));color:#fff;box-shadow:0 4px 12px var(--teal-g)}.b3:active{transform:scale(.97)}
+
+.bw{overflow:hidden;touch-action:pan-y;margin:0 -2px}
+.bp{display:flex;transition:transform .35s cubic-bezier(.22,1,.36,1);will-change:transform}
+.bpg{flex:0 0 100%;padding:0 2px;display:flex;flex-direction:column;gap:4px}
+
+.flap-row{display:flex;align-items:stretch;background:var(--card);border-radius:8px;overflow:hidden;cursor:pointer;width:100%;font-family:inherit;text-align:left;color:inherit;border:1px solid var(--line);position:relative;box-shadow:var(--sh);transition:all .15s}
+.flap-row::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(13,148,136,.04);z-index:2;pointer-events:none}
+.flap-row:active{transform:scale(.98);border-color:var(--teal);box-shadow:var(--sh2)}
+.flap-row.flip-in{animation:flipIn .35s ease both}
+@keyframes flipIn{0%{transform:rotateX(80deg);opacity:0}60%{transform:rotateX(-3deg);opacity:1}100%{transform:rotateX(0)}}
+.flap-cell{padding:10px 8px;display:flex;align-items:center;position:relative;z-index:3}
+.flap-code{width:42px;min-width:42px;background:var(--bg3);justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:800;color:var(--teal);letter-spacing:.5px;border-right:1px solid var(--line)}
+.flap-name{flex:1;min-width:0;padding-left:10px;padding-right:6px;font-size:.78rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.flap-count{width:48px;min-width:48px;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:700;color:var(--green);border-left:1px solid var(--line);background:var(--card2)}
+.flap-arrow{width:26px;min-width:26px;justify-content:center;color:var(--teal);font-size:13px;border-left:1px solid var(--line)}
+
+.pg-area{margin:10px 0}
+.sh-txt{text-align:center;font-size:.55rem;color:var(--ink4);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin:6px 0}
+.pd{display:flex;gap:3px;justify-content:center;margin:6px 0;flex-wrap:wrap}
+.dot{width:7px;height:7px;border-radius:50%;padding:0;background:var(--bg3);border:1px solid var(--line);cursor:pointer;transition:all .2s}
+.dot.on{background:var(--teal);border-color:var(--teal);width:18px;border-radius:3px;box-shadow:0 0 6px var(--teal-g)}
+.pc{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.pb{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#fff;border:none;cursor:pointer;display:grid;place-items:center;font-size:15px;font-weight:700;transition:all .15s;box-shadow:0 3px 10px var(--teal-g)}
+.pb:disabled{opacity:.2;cursor:not-allowed;box-shadow:none;background:var(--ink4)}
+.pb:not(:disabled):active{transform:scale(1.1)}
+.pi{font-size:.7rem;font-weight:700;color:var(--ink3)}
+.pi em{font-style:normal;color:var(--teal);font-weight:800}
+
+.bk{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);padding:7px 12px;color:var(--teal);font-size:.75rem;font-weight:600;cursor:pointer;font-family:inherit;border-radius:999px;box-shadow:var(--sh);transition:all .15s;margin-bottom:8px}
+.bk:active{background:var(--teal);color:#fff}
+
+.bb{padding:16px 14px;margin:0 0 12px;border-radius:var(--r);background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#fff;position:relative;overflow:hidden;box-shadow:var(--sh2)}
+.bb::before{content:"";position:absolute;top:-20px;right:-20px;width:100px;height:100px;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 70%);border-radius:50%}
+.bb-name{font-family:'DM Serif Display',serif;font-size:1.1rem;font-weight:400;position:relative;z-index:1;word-break:break-word}
+.bb-meta{font-size:.6rem;opacity:.85;text-transform:uppercase;letter-spacing:1.5px;margin-top:3px;position:relative;z-index:1;font-weight:600}
+
+.pt{border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh2)}
+.ph{display:grid;grid-template-columns:1fr 62px 72px;padding:9px 12px;background:var(--bg3);font-size:.58rem;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--teal-d);border-bottom:2px solid var(--line)}
+.ph span:nth-child(2){text-align:center}.ph span:nth-child(3){text-align:right}
+.pr{display:grid;grid-template-columns:1fr 62px 72px;padding:10px 12px;border-bottom:1px solid rgba(13,148,136,.05);align-items:center;font-size:.8rem;transition:background .15s}
+.pr:last-child{border-bottom:none}
+.pr:nth-child(even){background:rgba(13,148,136,.02)}
+.pr:hover{background:var(--teal-bg)}
+.pr.flip-in{animation:flipIn .25s ease both}
+.pr.hi{background:var(--teal-bg);outline:2px solid var(--teal);outline-offset:-2px}
+.pn{font-weight:600;color:var(--ink);line-height:1.3;word-break:break-word;font-size:.78rem}
+.pp{color:var(--ink3);font-size:.6rem;text-align:center;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm{font-family:'JetBrains Mono',monospace;text-align:right;font-weight:700;color:var(--green);font-size:.82rem;white-space:nowrap}
+.pm::before{content:"\20B9";font-weight:500;margin-right:1px;font-size:.65rem;color:var(--ink4)}
+.empty{text-align:center;padding:40px 16px;color:var(--ink4);font-size:.8rem}
+.loading{text-align:center;padding:40px 16px;color:var(--ink3);font-size:.8rem;font-weight:600}
+.loading .spin{display:inline-block;width:18px;height:18px;border:2.5px solid var(--teal-g);border-top-color:var(--teal);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.ab{position:fixed;bottom:0;left:0;right:0;background:rgba(240,253,249,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 12px max(10px,env(safe-area-inset-bottom));z-index:100;display:none}
+.ab.on{display:block}
+.abi{max-width:600px;margin:0 auto;display:flex;gap:6px}
+.abi .btn{flex:1}
+
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--teal-d);color:#fff;padding:8px 16px;border-radius:8px;font-size:.75rem;font-weight:600;box-shadow:var(--sh3);opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.34,1.56,.64,1);z-index:300;white-space:nowrap;max-width:85vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.ft{text-align:center;padding:20px 14px 8px;font-size:.55rem;color:var(--ink4);letter-spacing:1px;text-transform:uppercase}
+.ft strong{color:var(--ink3);font-weight:700}
+
+@supports(padding-bottom:env(safe-area-inset-bottom)){.app{padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hdr">
+<div class="hdr-top">
+<div class="hdr-info"><h1>Mangal Medical Store</h1><div class="hdr-tag">Wholesale Distributor &middot; Imphal</div></div>
+</div>
+<div class="hdr-chips">
+<a href="tel:+919362321942" class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call</a>
+<a href="https://wa.me/919362321942" class="chip" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.465 3.488"/></svg>WhatsApp</a>
+<a href="mailto:mangalmedicalws@gmail.com" class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email</a>
+</div>
+<div class="hdr-addr">Thangal Bazar, Near Kasturi Bridge, Imphal &ndash; 795001, Manipur</div>
+<div class="status-bar"><span>LIVE CATALOGUE</span><span style="display:flex;align-items:center;gap:4px"><span class="live-dot" id="sdot"></span><span id="stxt">LOADING&hellip;</span></span></div>
+</header>
+
+<div class="cnt">
+
+<!-- HOME VIEW -->
+<div id="hv">
+<div class="sec-title">Product <em>Catalogue</em></div>
+
+<div class="srch-w">
+<svg class="srch-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+<input type="search" id="bsrch" class="srch" placeholder="Search brand or product name..." autocomplete="off">
+<div class="srch-results" id="srchRes"></div>
+</div>
+
+<div class="stats-row">
+<div class="stat-chip"><div class="sv" id="stB">&mdash;</div><div class="sl">Brands</div></div>
+<div class="stat-chip"><div class="sv" id="stP">&mdash;</div><div class="sl">Products</div></div>
+</div>
+
+<div class="acts">
+<button class="btn b1" id="dlAllBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download All</button>
+<button class="btn b3" id="shareAllBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+</div>
+
+<div class="bw" id="bw"><div class="bp" id="bpgs"><div class="bpg"><div class="loading"><span class="spin"></span>Loading from Google Sheet&hellip;</div></div></div></div>
+
+<div class="pg-area">
+<div class="sh-txt">&larr; Swipe to navigate &rarr;</div>
+<div class="pd" id="dots"></div>
+<div class="pc">
+<button class="pb" id="prvB">&lt;</button>
+<div class="pi">Page <em id="cpg">1</em> / <em id="tpg">1</em></div>
+<button class="pb" id="nxtB">&gt;</button>
+</div>
+</div>
+</div>
+
+<!-- BRAND VIEW -->
+<div id="bv" style="display:none">
+<button class="bk" id="backBtn">&larr; Back</button>
+<div class="bb" id="bbH"></div>
+<div class="srch-w">
+<svg class="srch-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+<input type="search" id="psrch" class="srch" placeholder="Search product..." autocomplete="off">
+</div>
+<div class="pt">
+<div class="ph"><span>Product</span><span>Pack</span><span>MRP</span></div>
+<div id="plist"></div>
+</div>
+</div>
+
+</div>
+
+<div class="ft"><strong>Mangal Medical Store</strong> &middot; Prices subject to change &middot; Synced from Google Sheets</div>
+</div>
+
+<div id="abar" class="ab"><div class="abi">
+<button class="btn b2" id="shareBBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16,6 12,2 8,6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>Share Brand</button>
+<button class="btn b1" id="dlBBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download CSV</button>
+</div></div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* ====================================================================
+   Mangal Medical Store — Sheet-Driven Catalogue
+   Data source: published Google Sheet (CSV).
+   Brand keys preserved EXACTLY as in sheet — parens/case respected.
+   ==================================================================== */
+
+// Published CSV endpoint. Convert /pubhtml -> /pub?output=csv.
+// NOTE: pub?output=csv returns the FIRST sheet only. If catalogue
+// spans multiple tabs, publish each tab separately or merge to one.
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSyd4JQdghHQh-OIHFtQtn4zv7GtJh-LqLMjlF7_LVcivaHtOG9CsA9j7CgTUCuthIKjaHdl--yr5ww/pub?output=csv';
+
+const PER_PAGE = 20;            // brands per page
+const STORE_PHONE = '+919362321942';
+
+let DATA = {};                  // {brand: [[name, pack, mrp], ...]}
+let BRANDS = [];                // ordered brand keys (insertion order)
+let curPg = 1;
+let curBrand = null;
+let touchX = 0, touchY = 0;
+
+// ---------- CSV PARSER ----------
+// Handles quoted fields with embedded commas, newlines, and escaped "".
+function parseCSV(text) {
+  const rows = [];
+  let cur = [], field = '', q = false;
+  // Strip BOM
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], nx = text[i + 1];
+    if (q) {
+      if (c === '"' && nx === '"') { field += '"'; i++; }
+      else if (c === '"') { q = false; }
+      else { field += c; }
+    } else {
+      if (c === '"') { q = true; }
+      else if (c === ',') { cur.push(field); field = ''; }
+      else if (c === '\n') { cur.push(field); rows.push(cur); cur = []; field = ''; }
+      else if (c === '\r') { /* skip */ }
+      else { field += c; }
+    }
+  }
+  if (field.length || cur.length) { cur.push(field); rows.push(cur); }
+  return rows.filter(r => r.some(x => (x || '').trim() !== ''));
+}
+
+// ---------- DATA LOAD ----------
+async function loadData() {
+  setStatus('LOADING…', '');
+  try {
+    const res = await fetch(SHEET_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    const rows = parseCSV(text);
+    if (!rows.length) throw new Error('Empty sheet');
+
+    // Header detection — find columns by name; fallback positional.
+    const hdr = rows[0].map(c => (c || '').toLowerCase().trim());
+    const findIx = (...keys) => hdr.findIndex(h => keys.some(k => h.includes(k)));
+    let bi = findIx('brand', 'company', 'manufacturer');
+    let ni = findIx('product', 'item', 'name', 'description');
+    let pi = findIx('pack', 'unit', 'size');
+    let mi = findIx('mrp', 'price', 'rate', 'amount');
+
+    let startRow = 1;
+    if (bi < 0 && ni < 0) {
+      // No header row detected — use positional cols 0..3
+      bi = 0; ni = 1; pi = 2; mi = 3;
+      startRow = 0;
+    } else {
+      if (bi < 0) bi = 0;
+      if (ni < 0) ni = 1;
+      if (pi < 0) pi = 2;
+      if (mi < 0) mi = 3;
+    }
+
+    DATA = {};
+    BRANDS = [];
+    for (let i = startRow; i < rows.length; i++) {
+      const r = rows[i];
+      const b = (r[bi] || '').trim();
+      const n = (r[ni] || '').trim();
+      if (!b || !n) continue;
+      const p = (r[pi] || '').trim();
+      const mRaw = (r[mi] || '').toString().replace(/[^\d.\-]/g, '');
+      const m = parseFloat(mRaw);
+      // Brand key used VERBATIM — "ZYDUS LIFESCIENCES LTD (TRANSPLANT)"
+      // and "ZYDUS LIFESCIENCES LTD (VAXXICARE)" stay as separate keys.
+      if (!DATA[b]) { DATA[b] = []; BRANDS.push(b); }
+      DATA[b].push([n, p, isFinite(m) ? m : 0]);
+    }
+
+    if (!BRANDS.length) throw new Error('No rows parsed');
+
+    setStatus('LIVE', 'on');
+    renderHome();
+  } catch (err) {
+    console.error('Load failed:', err);
+    setStatus('OFFLINE', 'err');
+    document.getElementById('bpgs').innerHTML =
+      '<div class="bpg"><div class="empty">Could not load sheet.<br><small style="color:var(--ink4);font-size:.65rem">' +
+      escapeHTML(err.message) + '</small></div></div>';
+    toast('Failed to load catalogue', 2400);
+  }
+}
+
+function setStatus(t, cls) {
+  const dot = document.getElementById('sdot');
+  const txt = document.getElementById('stxt');
+  dot.className = 'live-dot' + (cls ? ' ' + cls : '');
+  txt.textContent = t;
+}
+
+// ---------- ESCAPING ----------
+function escapeHTML(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// ---------- HOME RENDER ----------
+function renderHome() {
+  document.getElementById('stB').textContent = BRANDS.length;
+  let totalProds = 0;
+  BRANDS.forEach(b => totalProds += DATA[b].length);
+  document.getElementById('stP').textContent = totalProds;
+
+  const totalPg = Math.max(1, Math.ceil(BRANDS.length / PER_PAGE));
+  document.getElementById('tpg').textContent = totalPg;
+  if (curPg > totalPg) curPg = totalPg;
+
+  const wrap = document.getElementById('bpgs');
+  wrap.innerHTML = '';
+  for (let p = 0; p < totalPg; p++) {
+    const pg = document.createElement('div');
+    pg.className = 'bpg';
+    const slice = BRANDS.slice(p * PER_PAGE, (p + 1) * PER_PAGE);
+    slice.forEach((b, idx) => {
+      const code = String(p * PER_PAGE + idx + 1).padStart(3, '0');
+      const cnt = DATA[b].length;
+      const row = document.createElement('button');
+      row.className = 'flap-row flip-in';
+      row.style.animationDelay = (idx * 18) + 'ms';
+      row.innerHTML =
+        '<div class="flap-cell flap-code">' + code + '</div>' +
+        '<div class="flap-cell flap-name">' + escapeHTML(b) + '</div>' +
+        '<div class="flap-cell flap-count">' + cnt + '</div>' +
+        '<div class="flap-cell flap-arrow">&rsaquo;</div>';
+      row.addEventListener('click', () => openBrand(b));
+      pg.appendChild(row);
+    });
+    wrap.appendChild(pg);
+  }
+
+  // dots
+  const dots = document.getElementById('dots');
+  dots.innerHTML = '';
+  for (let p = 0; p < totalPg; p++) {
+    const d = document.createElement('button');
+    d.className = 'dot' + (p + 1 === curPg ? ' on' : '');
+    d.addEventListener('click', () => goPg(p + 1));
+    dots.appendChild(d);
+  }
+
+  goPg(curPg);
+}
+
+function goPg(p) {
+  const totalPg = Math.max(1, Math.ceil(BRANDS.length / PER_PAGE));
+  if (p < 1) p = 1;
+  if (p > totalPg) p = totalPg;
+  curPg = p;
+  document.getElementById('cpg').textContent = p;
+  document.getElementById('bpgs').style.transform = 'translateX(-' + ((p - 1) * 100) + '%)';
+  document.getElementById('prvB').disabled = (p <= 1);
+  document.getElementById('nxtB').disabled = (p >= totalPg);
+  Array.from(document.getElementById('dots').children).forEach((d, i) => {
+    d.classList.toggle('on', i + 1 === p);
+  });
+}
+
+// ---------- BRAND VIEW ----------
+function openBrand(brand, hilightProd) {
+  curBrand = brand;
+  document.getElementById('hv').style.display = 'none';
+  document.getElementById('bv').style.display = 'block';
+  document.getElementById('abar').classList.add('on');
+
+  const rows = DATA[brand] || [];
+  document.getElementById('bbH').innerHTML =
+    '<div class="bb-name">' + escapeHTML(brand) + '</div>' +
+    '<div class="bb-meta">' + rows.length + ' Products</div>';
+
+  document.getElementById('psrch').value = '';
+  renderBrand('');
+
+  if (hilightProd) {
+    setTimeout(() => {
+      const list = document.getElementById('plist');
+      const target = Array.from(list.children).find(el => el.dataset.name === hilightProd);
+      if (target) {
+        target.classList.add('hi');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => target.classList.remove('hi'), 2400);
+      }
+    }, 60);
+  }
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function renderBrand(filter) {
+  const list = document.getElementById('plist');
+  list.innerHTML = '';
+  const rows = DATA[curBrand] || [];
+  const f = (filter || '').toLowerCase().trim();
+  const filtered = f
+    ? rows.filter(r => (r[0] || '').toLowerCase().includes(f) ||
+                       (r[1] || '').toLowerCase().includes(f))
+    : rows;
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty">No products match.</div>';
+    return;
+  }
+
+  filtered.forEach((r, i) => {
+    const row = document.createElement('div');
+    row.className = 'pr flip-in';
+    row.dataset.name = r[0];
+    row.style.animationDelay = (i * 12) + 'ms';
+    const mrp = (typeof r[2] === 'number' && isFinite(r[2])) ? r[2].toFixed(2) : '—';
+    row.innerHTML =
+      '<div class="pn">' + escapeHTML(r[0]) + '</div>' +
+      '<div class="pp">' + escapeHTML(r[1] || '—') + '</div>' +
+      '<div class="pm">' + mrp + '</div>';
+    list.appendChild(row);
+  });
+}
+
+function goHome() {
+  curBrand = null;
+  document.getElementById('bv').style.display = 'none';
+  document.getElementById('hv').style.display = 'block';
+  document.getElementById('abar').classList.remove('on');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+// ---------- SEARCH (brand + product) ----------
+function doSearch(q) {
+  const res = document.getElementById('srchRes');
+  const term = (q || '').toLowerCase().trim();
+  if (!term) { res.classList.remove('on'); res.innerHTML = ''; return; }
+
+  // Brand matches (exact key, case-insensitive contains)
+  const brandHits = BRANDS.filter(b => b.toLowerCase().includes(term)).slice(0, 8);
+
+  // Product matches across all brands
+  const prodHits = [];
+  for (const b of BRANDS) {
+    for (const r of DATA[b]) {
+      if ((r[0] || '').toLowerCase().includes(term)) {
+        prodHits.push({ brand: b, name: r[0], pack: r[1], mrp: r[2] });
+        if (prodHits.length >= 30) break;
+      }
+    }
+    if (prodHits.length >= 30) break;
+  }
+
+  let html = '';
+  if (brandHits.length) {
+    html += '<div class="sr-section">Brands &middot; ' + brandHits.length + '</div>';
+    brandHits.forEach(b => {
+      html += '<div class="sr-item" data-type="brand" data-brand="' + escapeHTML(b) + '">' +
+              '<span class="sr-brand-dot"></span>' +
+              '<div class="sr-text"><div class="sr-main">' + escapeHTML(b) + '</div>' +
+              '<div class="sr-sub">' + DATA[b].length + ' products</div></div></div>';
+    });
+  }
+  if (prodHits.length) {
+    html += '<div class="sr-section">Products &middot; ' + prodHits.length + '</div>';
+    prodHits.forEach(p => {
+      const mrp = (typeof p.mrp === 'number' && isFinite(p.mrp)) ? '₹' + p.mrp.toFixed(2) : '';
+      html += '<div class="sr-item" data-type="product" data-brand="' + escapeHTML(p.brand) +
+              '" data-name="' + escapeHTML(p.name) + '">' +
+              '<span class="sr-prod-dot"></span>' +
+              '<div class="sr-text"><div class="sr-main">' + escapeHTML(p.name) + '</div>' +
+              '<div class="sr-sub">' + escapeHTML(p.brand) + ' &middot; ' + escapeHTML(p.pack || '') + '</div></div>' +
+              '<div class="sr-mrp">' + mrp + '</div></div>';
+    });
+  }
+  if (!html) html = '<div class="sr-item" style="cursor:default"><div class="sr-text"><div class="sr-sub">No matches</div></div></div>';
+
+  res.innerHTML = html;
+  res.classList.add('on');
+
+  res.querySelectorAll('.sr-item[data-type]').forEach(el => {
+    el.addEventListener('click', () => {
+      const t = el.dataset.type;
+      if (t === 'brand') {
+        openBrand(el.dataset.brand);
+      } else {
+        openBrand(el.dataset.brand, el.dataset.name);
+      }
+      res.classList.remove('on');
+      document.getElementById('bsrch').value = '';
+    });
+  });
+}
+
+// ---------- DOWNLOAD / SHARE ----------
+function downloadCSV(filename, rows) {
+  const csv = rows.map(r => r.map(c => {
+    const s = String(c == null ? '' : c);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function dlAll() {
+  if (!BRANDS.length) { toast('No data loaded'); return; }
+  const rows = [['Brand', 'Product', 'Pack', 'MRP']];
+  BRANDS.forEach(b => DATA[b].forEach(r => rows.push([b, r[0], r[1], r[2]])));
+  downloadCSV('mangal-medical-catalogue.csv', rows);
+  toast('Catalogue downloaded');
+}
+
+function dlBrand() {
+  if (!curBrand) return;
+  const rows = [['Product', 'Pack', 'MRP']];
+  DATA[curBrand].forEach(r => rows.push([r[0], r[1], r[2]]));
+  const safe = curBrand.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+  downloadCSV(safe + '.csv', rows);
+  toast('Brand downloaded');
+}
+
+async function shareText(title, text) {
+  if (navigator.share) {
+    try { await navigator.share({ title, text }); return; }
+    catch (e) { /* user cancelled — fallthrough */ }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('Copied to clipboard');
+  } catch (e) { toast('Share unavailable'); }
+}
+
+function shareAll() {
+  const txt = 'Mangal Medical Store — Product Catalogue\n' +
+              BRANDS.length + ' brands · ' +
+              BRANDS.reduce((s, b) => s + DATA[b].length, 0) + ' products\n' +
+              'Call: ' + STORE_PHONE;
+  shareText('Mangal Medical Store', txt);
+}
+
+function shareBrand() {
+  if (!curBrand) return;
+  const lines = [curBrand, ''];
+  DATA[curBrand].forEach(r => {
+    const mrp = (typeof r[2] === 'number' && isFinite(r[2])) ? '₹' + r[2].toFixed(2) : '—';
+    lines.push(r[0] + ' — ' + (r[1] || '') + ' — ' + mrp);
+  });
+  lines.push('', '— Mangal Medical Store, ' + STORE_PHONE);
+  shareText(curBrand, lines.join('\n'));
+}
+
+// ---------- TOAST ----------
+let toastT;
+function toast(msg, ms) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('show'), ms || 1800);
+}
+
+// ---------- WIRE-UP ----------
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('prvB').addEventListener('click', () => goPg(curPg - 1));
+  document.getElementById('nxtB').addEventListener('click', () => goPg(curPg + 1));
+  document.getElementById('backBtn').addEventListener('click', goHome);
+  document.getElementById('dlAllBtn').addEventListener('click', dlAll);
+  document.getElementById('shareAllBtn').addEventListener('click', shareAll);
+  document.getElementById('dlBBtn').addEventListener('click', dlBrand);
+  document.getElementById('shareBBtn').addEventListener('click', shareBrand);
+
+  // home search
+  const bs = document.getElementById('bsrch');
+  bs.addEventListener('input', e => doSearch(e.target.value));
+  bs.addEventListener('focus', e => { if (e.target.value) doSearch(e.target.value); });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.srch-w')) document.getElementById('srchRes').classList.remove('on');
+  });
+
+  // brand-page product search
+  document.getElementById('psrch').addEventListener('input', e => renderBrand(e.target.value));
+
+  // swipe paging
+  const bw = document.getElementById('bw');
+  bw.addEventListener('touchstart', e => {
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+  bw.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      goPg(curPg + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  loadData();
+});
+</script>
+</body>
+</html>
